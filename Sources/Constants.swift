@@ -400,6 +400,8 @@ public enum Action: String {
     case confirm         = "AXConfirm"
     case pick            = "AXPick"
     case cancel          = "AXCancel"
+    /// it simulates a click in the title bar 
+    /// - seeAlso: [Apple - Lists.apple.com](https://lists.apple.com/archives/accessibility-dev/2004/May/msg00035.html): 
     case raise           = "AXRaise"
     case showMenu        = "AXShowMenu"
     case delete          = "AXDelete"
