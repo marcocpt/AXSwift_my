@@ -676,3 +676,31 @@ extension UIElement {
         }
     }
 }
+
+public extension UIElement {
+    var childrens: [UIElement] {
+        do {
+            guard let c: [AXUIElement] = try attribute(.children) else {
+                return []
+            }
+            return c.map { UIElement($0) }
+        } catch {
+            print("❌ get children error: \(error)")
+            return []
+        }
+    }
+    
+    var parent: UIElement? {
+        do {
+            guard let p: UIElement = try attribute(.parent) else {
+                return nil
+            }
+            return p
+        } catch {
+            print("❌ get parent error: \(error)")
+            return nil
+        }
+        
+       
+    }
+} 
