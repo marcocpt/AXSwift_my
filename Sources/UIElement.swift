@@ -223,12 +223,12 @@ open class UIElement {
 
     open func getMultipleAttributes(_ attributes: [Attribute]) throws -> [Attribute: Any] {
         let values = try fetchMultiAttrValues(attributes.map({ $0.rawValue }))
-        return try packMultiAttrValues(attributes, values: values)
+        return packMultiAttrValues(attributes, values: values)
     }
 
     open func getMultipleAttributes(_ attributes: [String]) throws -> [String: Any] {
         let values = try fetchMultiAttrValues(attributes)
-        return try packMultiAttrValues(attributes, values: values)
+        return packMultiAttrValues(attributes, values: values)
     }
     
     open func getAllAttributes() throws -> [String: Any] {
@@ -254,12 +254,13 @@ open class UIElement {
 
     // Helper: Packs names, values into dictionary
     fileprivate func packMultiAttrValues<Attr>(_ attributes: [Attr],
-                                               values: [AnyObject]) throws -> [Attr: Any] {
+                                               values: [AnyObject]) -> [Attr: Any] {
         var result = [Attr: Any]()
         for (index, attribute) in attributes.enumerated() {
-            if try checkMultiAttrValue(values[index]) {
+//            if try checkMultiAttrValue(values[index]) {
+            if let success = try? checkMultiAttrValue(values[index]), success {
                 result[attribute] = unpackAXValue(values[index])
-            }
+            } 
         }
         return result
     }
