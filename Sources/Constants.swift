@@ -389,6 +389,22 @@ public enum Attribute: String {
     // Unknown attributes
     case functionRowTopLevelElements            = "AXFunctionRowTopLevelElements"
     case childrenInNavigationOrder              = "AXChildrenInNavigationOrder"
+    
+    // Private
+    
+    /// An **array of dictionaries**, where each dictionary has three keys:
+    /// - `SectionUniqueID`: `String`
+    /// - `SectionDescription`: `String`
+    /// - `SectionObject`: `AXUIElement` .
+    /// 
+    /// - seeAlso: [@property AXSections](https://github.com/grandviewsound/session-map/blob/8ea17153bc79a1c36094b4e781046ad150d04d5d/Session%20Map/PFAssistive.framework/Versions/A/Headers/PFUIElement.h#L2725)
+    case sections                               = "AXSections"
+    
+    // Chrome
+    
+    /// `[String]`
+    case domClasses                             = "AXDOMClassList"
+    case domID                                  = "AXDOMIdentifier" // String
 }
 
 /// All actions a `UIElement` can support.
