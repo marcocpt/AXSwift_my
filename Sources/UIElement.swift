@@ -230,7 +230,11 @@ open class UIElement {
         let values = try fetchMultiAttrValues(attributes)
         return try packMultiAttrValues(attributes, values: values)
     }
-
+    
+    open func getAllAttributes() throws -> [String: Any] {
+        try getMultipleAttributes(try attributesAsStrings())
+    }
+    
     // Helper: Gets list of values
     fileprivate func fetchMultiAttrValues(_ attributes: [String]) throws -> [AnyObject] {
         var valuesCF: CFArray?
