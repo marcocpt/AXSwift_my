@@ -708,4 +708,8 @@ public extension UIElement {
         
        
     }
+    
+    func elementForRoot(at point: CGPoint) throws -> UIElement? {
+        try elementAtPosition(Float(point.x), Float(point.y))
+    }
 } 
